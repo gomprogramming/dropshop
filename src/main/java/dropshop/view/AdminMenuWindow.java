@@ -1,3 +1,10 @@
+// main menu of the admin
+// it's a list that you move with the arrows and open with enter: manage orders, products & stock,
+// suppliers, statistics and log out. esc also logs out
+// each option opens its window through TextApp
+// the assignment says typing commands is the minimum, so everything is menus, lists and dialogs
+// that you move with the keyboard
+// implements AdminMenuView
 package dropshop.view;
 
 import com.googlecode.lanterna.TerminalSize;

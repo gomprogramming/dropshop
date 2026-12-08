@@ -1,3 +1,7 @@
+// one product inside an order
+// it has the quantity and a copy of the name, price and cost of the product when it was bought,
+// so if the admin changes the price later the old orders don't change
+// it calculates how much was billed and the profit of that line
 package dropshop.model.entities;
 
 public class OrderLine {

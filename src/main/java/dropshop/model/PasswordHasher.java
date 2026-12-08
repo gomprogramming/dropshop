@@ -1,3 +1,6 @@
+// turns a password into its SHA-256 hash
+// the passwords are never saved as they are, the database only has the hash, and when you log in
+// we hash what you typed and compare it with the saved one
 package dropshop.model;
 
 import java.nio.charset.StandardCharsets;

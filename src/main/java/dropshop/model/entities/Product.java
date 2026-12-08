@@ -1,3 +1,8 @@
+// a product of the catalog (part of the model)
+// name, description, category, cost (what the shop pays the supplier), sale price, stock,
+// units sold, profit and rating
+// it checks its own rules: you can't sell more than the stock, the price can't be lower than
+// the cost and the stock can't be negative
 package dropshop.model.entities;
 
 public class Product{
@@ -77,6 +82,14 @@ public class Product{
         stock -= quantity;
         numsales += quantity;
         totalProfit += getProfit() * quantity;
+    }
+    public void cancelSale(int quantity, double profit) {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be positive");
+        }
+        stock += quantity;
+        numsales -= quantity;
+        totalProfit -= profit;
     }
     public void setprice(double price){
         if (price < 0 || price < costproduction) {

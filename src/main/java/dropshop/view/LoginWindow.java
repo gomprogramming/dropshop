@@ -1,3 +1,9 @@
+// the first screen, the login for customers and for the admin
+// it shows the DropShop logo in ascii art (one of the extras), the user and password fields
+// (the password shows *), the log in and exit buttons and the shortcuts at the bottom
+// it implements LoginView: the controller decides what happens and calls showError(),
+// openCustomerArea() or openAdminArea()
+// if the login fails the password is cleared and selected so you can try again directly
 package dropshop.view;
 
 import com.googlecode.lanterna.TerminalSize;

@@ -1,3 +1,7 @@
+// list of suppliers for the admin
+// a table with the name, email, address and shipping days of each one, and N adds a new supplier
+// with some input dialogs
+// implements SuppliersView and ModelListener, so the table refreshes when the suppliers change
 package dropshop.view;
 
 import com.googlecode.lanterna.gui2.*;
@@ -67,7 +71,7 @@ public class SuppliersWindow extends BasicWindow implements SuppliersView, Model
         tm.clear();
         for (Supplier s : suppliers) {
             tm.addRow(String.valueOf(s.getId()), s.getName(), s.getEmail(), s.getAddress(),
-                    String.valueOf(s.getDaystoDeliver()));
+                    String.valueOf(s.getDaysToDeliver()));
         }
     }
 

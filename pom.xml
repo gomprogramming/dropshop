@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  maven config of the project
+  here are the libraries we use: lanterna 3.1.2 for the text interface and sqlite-jdbc for
+  the database, and exec-maven-plugin so you can run it with: mvn compile exec:java
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -24,7 +29,7 @@
         <dependency>
             <groupId>org.xerial</groupId>
             <artifactId>sqlite-jdbc</artifactId>
-            <version>3.49.1.0</version>
+            <version>3.51.2.0</version>
         </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>

@@ -1,3 +1,8 @@
+// the cart window of the customer
+// a table with each product, quantity, unit price and subtotal, and the total below
+// + and - change the quantity, del removes a line and "place order" asks yes/no before buying
+// implements CartView (for the controller) and ModelListener (to know about changes), and every
+// time the cart changes it only rewrites the cells and the total that changed, not the whole screen
 package dropshop.view;
 
 import com.googlecode.lanterna.gui2.*;

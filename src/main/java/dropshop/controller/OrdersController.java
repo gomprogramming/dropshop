@@ -1,3 +1,7 @@
+// controller of "my orders" (the orders of the customer)
+// it loads the orders of the logged in customer and cancels the selected one, and shows
+// a confirmation or the reason why it can't be cancelled (only pending orders can)
+// it only uses the OrdersView interface, nothing of lanterna
 package dropshop.controller;
 
 import dropshop.model.ShopModel;

@@ -1,3 +1,9 @@
+// window where the admin manages all the orders
+// it shows every order with the customer, items, total, profit and status, and how many are still
+// pending. enter shows the details and A moves the selected order to the next stage
+// (pending -> sent to supplier -> shipped -> delivered) after asking for confirmation
+// implements AdminOrdersView for its controller and ModelListener to know when something changes,
+// and when an order changes it only rewrites the cells that changed, not the whole table
 package dropshop.view;
 
 import com.googlecode.lanterna.gui2.*;

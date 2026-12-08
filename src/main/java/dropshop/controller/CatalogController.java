@@ -1,3 +1,9 @@
+// controller of the catalog, the main screen of the customer
+// it keeps the search text and the selected category, asks the model for the products that
+// match and gives them to the view
+// it also adds products to the cart, does the log out and gives the view the user name and
+// the cart summary
+// like the rest of the controllers there's no lanterna here, it only uses the CatalogView interface
 package dropshop.controller;
 
 import dropshop.model.ShopModel;

@@ -1,3 +1,7 @@
+// controller of the suppliers screen
+// it loads the suppliers and adds new ones, converting the shipping days that the user
+// typed to a number and sending any error to the view
+// it only talks to SuppliersView, no lanterna
 package dropshop.controller;
 
 import dropshop.model.ShopModel;

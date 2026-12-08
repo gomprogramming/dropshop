@@ -1,3 +1,9 @@
+// controller of the screen where the admin manages all the orders
+// it loads the orders, gets the customer name of each one and moves an order to its next
+// status (pending -> sent to supplier -> shipped -> delivered)
+// if the order can't advance anymore (already delivered or cancelled) the model throws an
+// exception and here we just catch it and tell the view to show the error
+// no lanterna here, only the AdminOrdersView interface, so the logic stays separated from the view
 package dropshop.controller;
 
 import dropshop.model.ShopModel;

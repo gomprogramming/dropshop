@@ -1,3 +1,8 @@
+// sales statistics for the admin
+// it shows a summary (revenue, benefit, margin and number of orders), how many orders are in each
+// status and a bar chart in ascii art with the best sellers (max 8), made with block characters
+// implements StatisticsView and ModelListener, so the numbers update by themselves when the
+// orders change
 package dropshop.view;
 
 import com.googlecode.lanterna.gui2.*;

@@ -1,3 +1,8 @@
+// "my orders" window, the orders of the customer that is logged in
+// a table with number, date, items, total and status, the newest first. enter shows the details
+// in a dialog and X cancels the order after confirming (only if it's still pending)
+// implements OrdersView and ModelListener, so when the orders change only the cells that changed
+// are rewritten, for example the status
 package dropshop.view;
 
 import com.googlecode.lanterna.gui2.*;

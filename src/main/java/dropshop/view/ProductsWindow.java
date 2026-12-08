@@ -1,3 +1,9 @@
+// window of products and stock for the admin
+// a table with id, name, category, cost, price, stock and units sold. P changes the price, S the
+// stock and N creates a new product, the values are written in small dialogs and then checked by
+// the controller and the model
+// implements ProductsView and ModelListener: when the products change it refreshes only the table
+// and keeps the selected row, the rest of the window stays the same
 package dropshop.view;
 
 import com.googlecode.lanterna.gui2.*;

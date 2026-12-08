@@ -1,3 +1,8 @@
+// controller of the admin menu
+// it doesn't do much, it gives the window the admin's name and handles the log out
+// opening the other admin screens is just navigation so that's done in TextApp
+// like all the controllers it doesn't use lanterna, it only talks to the AdminMenuView interface,
+// that's the MVC separation the teacher asked for, the view can change without touching this
 package dropshop.controller;
 
 import dropshop.model.ShopModel;

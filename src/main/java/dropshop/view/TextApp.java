@@ -1,3 +1,10 @@
+// this part handles the navigation between the windows of the text interface
+// each show...() method builds one screen: it creates its controller and its lanterna window,
+// connects them and opens the window on top of the current one. esc closes it and you go back to
+// the one below, so going back always works the same way
+// while a window is open it's registered as a ModelListener so it hears the changes of the model,
+// and it's removed when it closes
+// lanterna is only used in this package (and in Main), that's how we keep the view separated
 package dropshop.view;
 
 import com.googlecode.lanterna.gui2.WindowBasedTextGUI;

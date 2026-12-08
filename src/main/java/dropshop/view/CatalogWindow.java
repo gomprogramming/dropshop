@@ -1,3 +1,10 @@
+// main screen of the customer, where you see the catalog and fill the cart
+// there's a search box that filters by name while you type, a category selector and the table of
+// products (name, category, price, stock, rating). enter adds the product to the cart, C opens the
+// cart and O your orders, and at the bottom you see the cart summary and the shortcuts
+// implements CatalogView and ModelListener. the important thing here is that the screen is never
+// redrawn entirely (that was a requirement): if the cart changes only the cart line is updated, and
+// if the products change (like the stock after an order) only the cells that changed are rewritten
 package dropshop.view;
 
 import com.googlecode.lanterna.TerminalSize;
@@ -65,10 +72,10 @@ public class CatalogWindow extends BasicWindow implements CatalogView, ModelList
                 if (key.getKeyType() == KeyType.Escape) {
                     controller.logout();
                     handled.set(true);
-                } else if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'c') {
+                } else if (key.getKeyType() == KeyType.Character && Character.toLowerCase(key.getCharacter()) == 'c') {
                 app.showCart();
                     handled.set(true);
-                } else if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'o') {
+                } else if (key.getKeyType() == KeyType.Character && Character.toLowerCase(key.getCharacter()) == 'o') {
                     app.showMyOrders();
                     handled.set(true);
                 }

@@ -1,3 +1,7 @@
+// an order made by a customer (part of the model)
+// it has the date, the shipping address, the products bought (the order lines) and the status
+// it calculates its total and its profit and controls its own states:
+// pending -> sent to supplier -> shipped -> delivered, and only a pending order can be cancelled
 package dropshop.model.entities;
 
 import java.time.LocalDateTime;

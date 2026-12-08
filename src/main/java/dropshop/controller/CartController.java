@@ -1,3 +1,10 @@
+// controller of the cart
+// the model keeps the cart as product id -> quantity, so here we turn it into CartLine rows
+// (sorted by name, with the total) that the view can show directly
+// it also handles the + / - / remove of each line and placing the order, and if there isn't
+// enough stock or something fails the error goes to the view as a message
+// it only talks to the CartView interface and never imports lanterna, that's the MVC
+// separation the assignment asks for so we can reuse it in project 2
 package dropshop.controller;
 
 import dropshop.model.ShopModel;

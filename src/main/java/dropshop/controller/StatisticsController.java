@@ -1,3 +1,8 @@
+// controller of the statistics screen
+// it gets the numbers from the model (revenue, profit, orders in each status and units sold
+// of each product) and passes them to the view
+// the controller doesn't decide how they're drawn, the view does (here the ascii chart),
+// so in project 2 the same data could be shown with a real graphic
 package dropshop.controller;
 
 import dropshop.model.ShopModel;

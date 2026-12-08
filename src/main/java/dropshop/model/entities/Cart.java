@@ -1,3 +1,7 @@
+// the shopping cart of the customer that is logged in (part of the model)
+// it saves which products are in the cart and how many of each (product id -> quantity)
+// it's only in memory, it gets emptied when someone logs in or out, and when the customer
+// buys it becomes an Order
 package dropshop.model.entities;
 import java.util.List;
 import java.util.Map;

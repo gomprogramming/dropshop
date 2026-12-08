@@ -1,3 +1,7 @@
+// small helpers for formatting text that all the windows use
+// the date format of the tables and the nice name of each order status (SENT_TO_SUPPLIER is shown
+// as "Sent to supplier")
+// having them in one place makes every screen say things the same way
 package dropshop.view;
 
 import dropshop.model.entities.OrderStatus;

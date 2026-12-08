@@ -1,3 +1,12 @@
+// this is the model of the MVC, basically the brain of the shop
+// all the business rules are here: login, cart, placing and cancelling orders, stock, prices,
+// suppliers and the statistics, and it also checks who can do what (customer or admin)
+// the data is kept in lists in memory that are loaded from sqlite at the start, and every change
+// is checked first and then saved with the DAOs (the first time it fills the db with sample data)
+// it doesn't import lanterna at all, the teacher said the logic has to be separated from the view,
+// so the same model can be used with the GUI in project 2
+// when something changes it tells the open windows through ModelListener so they only refresh
+// the part that changed
 package dropshop.model;
 
 import java.time.LocalDateTime;
@@ -8,6 +17,11 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import dropshop.model.dao.Database;
+import dropshop.model.dao.OrderDAO;
+import dropshop.model.dao.ProductDAO;
+import dropshop.model.dao.SupplierDAO;
+import dropshop.model.dao.UserDAO;
 import dropshop.model.entities.Cart;
 import dropshop.model.entities.Order;
 import dropshop.model.entities.OrderLine;
@@ -32,20 +46,46 @@ public class ShopModel {
     private int nextSupplierId = 1;
     private int nextOrderId = 1;
 
-    public ShopModel() {
-        loadSampleData();
+    private final UserDAO userDAO;
+    private final SupplierDAO supplierDAO;
+    private final ProductDAO productDAO;
+    private final OrderDAO orderDAO;
+
+    public ShopModel(Database db) {
+        userDAO = new UserDAO(db);
+        supplierDAO = new SupplierDAO(db);
+        productDAO = new ProductDAO(db);
+        orderDAO = new OrderDAO(db);
+
+        users.addAll(userDAO.findAll());
+        suppliers.addAll(supplierDAO.findAll());
+        products.addAll(productDAO.findAll());
+        orders.addAll(orderDAO.findAll());
+
+        for (User u : users)         nextUserId = Math.max(nextUserId, u.getId() + 1);
+        for (Supplier s : suppliers) nextSupplierId = Math.max(nextSupplierId, s.getId() + 1);
+        for (Product p : products)   nextProductId = Math.max(nextProductId, p.getId() + 1);
+        for (Order o : orders)       nextOrderId = Math.max(nextOrderId, o.getId() + 1);
+
+        if (users.isEmpty()) {
+            loadSampleData();
+        }
     }
 
     private void loadSampleData() {
         users.add(new User(nextUserId++, "admin", PasswordHasher.hash("admin123"),
                 "admin@dropshop.com", "Head office", User.Role.ADMIN));
+        userDAO.insert(users.getLast());
         users.add(new User(nextUserId++, "customer", PasswordHasher.hash("customer123"),
                 "customer@mail.com", "1 Main Street, Madrid", User.Role.CUSTOMER));
+        userDAO.insert(users.getLast());
 
         suppliers.add(new Supplier(nextSupplierId++, "ShenTech Ltd.",
                 "sales@shentech.example", "Shenzhen, China", 12));
+        supplierDAO.insert(suppliers.getLast());
         suppliers.add(new Supplier(nextSupplierId++, "EuroHome GmbH",
                 "orders@eurohome.example", "Berlin, Germany", 4));
+        supplierDAO.insert(suppliers.getLast());
 
         addSampleProduct("X2 Headphones", "Bluetooth 5.3, 30 h battery life", "Electronics", 9.50, 24.99, 40);
         addSampleProduct("65W USB-C Charger", "GaN fast charging", "Electronics", 7.00, 19.90, 25);
@@ -59,6 +99,7 @@ public class ShopModel {
     private void addSampleProduct(String name, String description, String category,
                                   double cost, double price, int stock) {
         products.add(new Product(nextProductId++, name, description, category,cost, price, 0, 0, 0, 0, stock));
+        productDAO.insert(products.getLast());
     }
 
     public void addListener(ModelListener l)    { listeners.add(l); }
@@ -109,6 +150,7 @@ public class ShopModel {
         User newUser = new User(nextUserId++, username, PasswordHasher.hash(password),
                 email, address, User.Role.CUSTOMER);
         users.add(newUser);
+        userDAO.insert(newUser);
         return newUser;
     }
 
@@ -217,12 +259,14 @@ public class ShopModel {
             Product p = findProductById(item.getKey());
             int qty = item.getValue();
             p.sell(qty);
+            productDAO.update(p);
             lines.add(new OrderLine(p.getId(), qty, p.getName(), p.getCostsale(), p.getCostproduction()));
         }
 
         Order order = new Order(nextOrderId++, currentUser.getId(), LocalDateTime.now(),
                 OrderStatus.PENDING, lines, currentUser.getAddress());
         orders.add(order);
+        orderDAO.insert(order);
         cart.clearCart();
 
         notifyCartChanged();
@@ -247,10 +291,12 @@ public class ShopModel {
         if (o.getUserId() != currentUser.getId())
             throw new IllegalStateException("That order does not belong to you");
         o.cancelOrder();
+        orderDAO.updateStatus(o);
 
         for (OrderLine l : o.getOrderLines()) {
             Product p = findProductById(l.getProductId());
-            p.setstock(p.getStock() + l.getQuantity());
+            p.cancelSale(l.getQuantity(), l.profitAmount());
+            productDAO.update(p);
         }
         notifyOrdersChanged();
         notifyProductsChanged();
@@ -272,7 +318,9 @@ public class ShopModel {
 
     public void advanceOrder(int orderId) {
         requireAdmin();
-        findOrderById(orderId).nextState();
+        Order o = findOrderById(orderId);
+        o.nextState();
+        orderDAO.updateStatus(o);
         notifyOrdersChanged();
     }
 
@@ -288,6 +336,7 @@ public class ShopModel {
         if (daysToDeliver <= 0) throw new IllegalArgumentException("Delivery days must be greater than 0");
         Supplier s = new Supplier(nextSupplierId++, name, email, address, daysToDeliver);
         suppliers.add(s);
+        supplierDAO.insert(s);
         notifySuppliersChanged();
         return s;
     }
@@ -301,19 +350,24 @@ public class ShopModel {
         if (stock < 0) throw new IllegalArgumentException("Stock cannot be negative");
         Product p = new Product(nextProductId++, name, description, category, cost, price, 0, 0, 0, 0, stock);
         products.add(p);
+        productDAO.insert(p);
         notifyProductsChanged();
         return p;
     }
 
     public void updatePrice(int productId, double price) {
         requireAdmin();
-        findProductById(productId).setprice(price);
+        Product p = findProductById(productId);
+        p.setprice(price);
+        productDAO.update(p);
         notifyProductsChanged();
     }
 
     public void updateStock(int productId, int stock) {
         requireAdmin();
-        findProductById(productId).setstock(stock);
+        Product p = findProductById(productId);
+        p.setstock(stock);
+        productDAO.update(p);
         notifyProductsChanged();
     }
 

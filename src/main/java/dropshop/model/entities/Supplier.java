@@ -1,3 +1,6 @@
+// a dropshipping supplier: name, email, address and how many days it takes to deliver
+// in dropshipping the shop doesn't keep the products, the supplier sends each order
+// directly to the customer
 package dropshop.model.entities;
 
 public class Supplier{
@@ -30,7 +33,7 @@ public class Supplier{
     public String getAddress() {
         return address;
     }
-    public int getDaystoDeliver() {
+    public int getDaysToDeliver() {
         return daysToDeliver;
     }
     public void setDaysToDeliver(int daysToDeliver) {

@@ -1,3 +1,5 @@
+// a user account: username, password hash, email, shipping address and role
+// the role (ADMIN or CUSTOMER) decides what opens after the login, the catalog or the admin menu
 package dropshop.model.entities;
 
 public class User{
@@ -54,5 +56,8 @@ public class User{
             return false;
         }
     }
+    public String getPasswordHash() {
+    return hashpassword;
+}
      
 }

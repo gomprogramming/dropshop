@@ -1,3 +1,9 @@
+// controller of the products and stock screen (admin)
+// it changes prices and stock and creates new products
+// the view sends the text the user typed and here we convert it to numbers (you can use
+// a comma or a dot for decimals), and if it's not a valid number we show a normal message
+// the real rules like "the price can't be lower than the cost" are checked in the model, not here
+// no lanterna in this class, only the ProductsView interface
 package dropshop.controller;
 
 import dropshop.model.ShopModel;

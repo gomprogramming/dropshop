@@ -1,3 +1,6 @@
+// interface with what StatisticsController needs from the statistics screen:
+// show the summary and the best sellers and go back
+// StatisticsWindow implements it with lanterna and the controller only knows this
 package dropshop.controller;
 
 import dropshop.model.entities.OrderStatus;

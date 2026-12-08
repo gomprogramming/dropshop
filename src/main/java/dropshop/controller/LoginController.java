@@ -1,3 +1,9 @@
+// controller of the login
+// it checks that both fields are filled in, asks the model to log in and depending on the role
+// opens the customer catalog or the admin menu
+// if the user or the password is wrong it just tells the view to show the error
+// it only talks to the LoginView interface, no lanterna, so the login logic is separated from
+// the interface like the teacher wanted
 package dropshop.controller;
 
 import dropshop.model.ShopModel;
