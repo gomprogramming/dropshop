@@ -3,6 +3,7 @@
   maven config of the project
   here are the libraries we use: lanterna 3.1.2 for the text interface and sqlite-jdbc for
   the database, and exec-maven-plugin so you can run it with: mvn compile exec:java
+  project 2: flatlaf gives a modern look to the swing (graphic) interface
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -40,6 +41,11 @@
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>2.13.1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.formdev</groupId>
+            <artifactId>flatlaf</artifactId>
+            <version>3.8</version>
         </dependency>
     </dependencies>
 

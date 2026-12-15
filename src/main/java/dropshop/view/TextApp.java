@@ -7,7 +7,9 @@
 // lanterna is only used in this package (and in Main), that's how we keep the view separated
 package dropshop.view;
 
+import com.googlecode.lanterna.gui2.Window;
 import com.googlecode.lanterna.gui2.WindowBasedTextGUI;
+import com.googlecode.lanterna.input.KeyType;
 
 import dropshop.controller.AdminMenuController;
 import dropshop.controller.AdminOrdersController;
@@ -19,6 +21,9 @@ import dropshop.controller.ProductsController;
 import dropshop.controller.StatisticsController;
 import dropshop.controller.SuppliersController;
 import dropshop.model.ShopModel;
+
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class TextApp {
     private final ShopModel model;
@@ -34,6 +39,26 @@ public class TextApp {
         LoginWindow window = new LoginWindow(controller, gui, this);
         controller.setView(window);
         gui.addWindowAndWait(window);
+    }
+
+    // project 2: used by Main to switch between the text and the graphic mode at runtime
+    // it opens the screen that matches the session of the model (login, catalog or admin menu), so
+    // the session and the cart are kept, and F12 closes every text window to go to the graphic mode
+    // returns true if the user pressed F12, false if they exited as always
+    public boolean startAtSession() {
+        AtomicBoolean toGraphic = new AtomicBoolean(false);
+        gui.addListener((textGUI, key) -> {
+            if (key.getKeyType() != KeyType.F12) return false;
+            toGraphic.set(true);
+            for (Window w : new ArrayList<>(gui.getWindows())) w.close();
+            return true;
+        });
+        if (model.isLoggedIn()) {
+            if (model.getCurrentUser().isAdmin()) showAdminMenu();
+            else showCatalog();
+        }
+        if (!toGraphic.get()) start();
+        return toGraphic.get();
     }
 
     public void showCatalog() {
